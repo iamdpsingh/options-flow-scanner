@@ -185,6 +185,16 @@
         "--check"
       ],
       "exit_code": 0
+    },
+    {
+      "check": "explicit-isolated-build313",
+      "command": [
+        "uv",
+        "build",
+        "--python",
+        "3.13"
+      ],
+      "exit_code": 0
     }
   ],
   "source_files": {
@@ -206,12 +216,12 @@
     "examples/policy.json": "45ec9c74dc4ebf874741f8894564c35fd99bf3d8d41d78ebf3652609fe996f0c",
     "examples/request.json": "a79c4c13e2ea6a7384b50ad76b953061747d98a2206445b05f9382117768d594",
     "examples/workspace-policy.json": "f36bf735a288faeb5fbe12941373add084e5bf6ea9d471de50ced04cce81e7f0",
-    ".github/workflows/checks.yml": "99bd8d4c3c76ffdcc9ce418d142aea6586296dab7669f2f33401ec5b3fac4e02",
+    ".github/workflows/checks.yml": "b1edc04a9b5f02be9d0bf5281e9c97aaa0df1742850a30a003485c3abf673829",
     "pyproject.toml": "b63b14b07f73949f658d78ccde14e0652927af9a5b3c669a84b594f1d106b2c8",
     "uv.lock": "062575a4f51af410625185b8bb3e016cf330ade246e1787fa2caa6dfb21d6511",
     "schemas/workspace-policy-v1.json": "af638dd7f0a1bc92c75df65ee4d727b992130e282436fadab93d78b79a97e9fa"
   },
-  "source_tree_sha256": "cf68f0ab951c50080b65d9452b70d148495fd16d45156925e36e52bc3fed1300",
+  "source_tree_sha256": "577aac7f738e50b4169db5c68ba1b8a21a22894818aaf8226cd0c9b0bd1f9ca9",
   "coverage_py312": 93.4010152284264,
   "coverage_py313": 93.4010152284264,
   "matrix_note": "Initial uv-run invocation followed .python-version and reused Python3.12; retained previous-tests313.log is NOT Python3.13 evidence. Final explicit interpreter invocation and asserted version verify actual Python3.13.",
