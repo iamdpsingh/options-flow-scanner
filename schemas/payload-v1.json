@@ -1,0 +1,112 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "maxLength": 120,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+      "title": "Contract",
+      "type": "string"
+    },
+    "underlying": {
+      "maxLength": 120,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+      "title": "Underlying",
+      "type": "string"
+    },
+    "expiry": {
+      "title": "Expiry",
+      "type": "string"
+    },
+    "snapshot_at": {
+      "title": "Snapshot At",
+      "type": "string"
+    },
+    "quote_at": {
+      "title": "Quote At",
+      "type": "string"
+    },
+    "oi_date": {
+      "title": "Oi Date",
+      "type": "string"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    },
+    "side": {
+      "enum": [
+        "put",
+        "call"
+      ],
+      "title": "Side",
+      "type": "string"
+    },
+    "spot": {
+      "gt": 0,
+      "title": "Spot",
+      "type": "string"
+    },
+    "strike": {
+      "gt": 0,
+      "title": "Strike",
+      "type": "string"
+    },
+    "bid": {
+      "ge": 0,
+      "title": "Bid",
+      "type": "string"
+    },
+    "ask": {
+      "gt": 0,
+      "title": "Ask",
+      "type": "string"
+    },
+    "volume": {
+      "maximum": 1000000000000,
+      "minimum": 0,
+      "title": "Volume",
+      "type": "integer"
+    },
+    "open_interest": {
+      "anyOf": [
+        {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Open Interest"
+    },
+    "implied_volatility": {
+      "ge": 0,
+      "le": 10,
+      "title": "Implied Volatility",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract",
+    "underlying",
+    "expiry",
+    "snapshot_at",
+    "quote_at",
+    "oi_date",
+    "currency",
+    "side",
+    "spot",
+    "strike",
+    "bid",
+    "ask",
+    "volume",
+    "open_interest",
+    "implied_volatility"
+  ],
+  "title": "Contract",
+  "type": "object"
+}

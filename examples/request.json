@@ -1,0 +1,61 @@
+{
+  "schema_version": "mdp-request-v1",
+  "dataset_id": "synthetic-v1",
+  "as_of": "2026-02-01T12:00:00Z",
+  "knowledge_mode": "SYSTEM_KNOWN",
+  "records": [
+    {
+      "source_id": "synthetic-1",
+      "published_at": "2026-02-01T12:00:00Z",
+      "captured_at": "2026-02-01T12:00:00Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "336f0df32dfea8543e526805328e6481d1d7957c0490c1357e1d21d2909fe3c4",
+      "payload": {
+        "contract": "put-synthetic",
+        "underlying": "SYNTHETIC",
+        "expiry": "2027-01-15",
+        "snapshot_at": "2026-02-01T12:00:00Z",
+        "quote_at": "2026-02-01T11:59:00Z",
+        "oi_date": "2026-01-31",
+        "currency": "USD",
+        "side": "put",
+        "spot": "100",
+        "strike": "95",
+        "bid": "2",
+        "ask": "2.20",
+        "volume": 600,
+        "open_interest": 200,
+        "implied_volatility": "0.28"
+      }
+    },
+    {
+      "source_id": "synthetic-2",
+      "published_at": "2026-02-01T12:00:00Z",
+      "captured_at": "2026-02-01T12:00:00Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "369d0111b8cc9c24634a1497d50e7e4ac8be322a8ff77019f7590f6c0b4ce10f",
+      "payload": {
+        "contract": "call-synthetic",
+        "underlying": "SYNTHETIC",
+        "expiry": "2027-01-15",
+        "snapshot_at": "2026-02-01T12:00:00Z",
+        "quote_at": "2026-02-01T11:59:00Z",
+        "oi_date": "2026-01-31",
+        "currency": "USD",
+        "side": "call",
+        "spot": "100",
+        "strike": "105",
+        "bid": "2",
+        "ask": "2.20",
+        "volume": 600,
+        "open_interest": 200,
+        "implied_volatility": "0.23"
+      }
+    }
+  ],
+  "options": {
+    "currency": "USD"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "minimum_volume": {
+      "default": 100,
+      "maximum": 1000000000000,
+      "minimum": 0,
+      "title": "Minimum Volume",
+      "type": "integer"
+    },
+    "activity_threshold": {
+      "default": "2",
+      "gt": 0,
+      "title": "Activity Threshold",
+      "type": "string"
+    },
+    "max_quote_age_seconds": {
+      "default": 900,
+      "maximum": 86400,
+      "minimum": 0,
+      "title": "Max Quote Age Seconds",
+      "type": "integer"
+    },
+    "max_snapshot_age_seconds": {
+      "default": 3600,
+      "maximum": 86400,
+      "minimum": 0,
+      "title": "Max Snapshot Age Seconds",
+      "type": "integer"
+    },
+    "max_relative_spread": {
+      "default": "0.5",
+      "gt": 0,
+      "title": "Max Relative Spread",
+      "type": "string"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    }
+  },
+  "required": [
+    "currency"
+  ],
+  "title": "Options",
+  "type": "object"
+}
