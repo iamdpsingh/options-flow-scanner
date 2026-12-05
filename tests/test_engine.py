@@ -3,7 +3,7 @@ from decimal import Decimal
 
 import pytest
 
-from av_options_flow_scanner.boundary import digest, execute
+from options_flow_scanner.boundary import digest, execute
 
 
 def calculate(sample, policy):

@@ -24,15 +24,15 @@ Limits: 2 MB request/policy file each, 4,000 source records maximum, 34 signific
 
 ```sh
 uv sync --locked --python 3.12
-uv run --locked arthaventure-options-flow-scanner run --file examples/request.json --policy examples/policy.json --principal researcher
-uv run --locked arthaventure-options-flow-scanner run --file examples/request.json --policy examples/policy.json --principal researcher --format markdown
-uv run --locked arthaventure-options-flow-scanner schema --kind payload
+uv run --locked options-flow-scanner run --file examples/request.json --policy examples/policy.json --principal researcher
+uv run --locked options-flow-scanner run --file examples/request.json --policy examples/policy.json --principal researcher --format markdown
+uv run --locked options-flow-scanner schema --kind payload
 uv run --locked ruff check .
 uv run --locked ruff format --check .
-uv run --locked pytest --cov=av_options_flow_scanner --cov-report=term-missing --cov-fail-under=90
+uv run --locked pytest --cov=options_flow_scanner --cov-report=term-missing --cov-fail-under=90
 uv build --no-build-isolation
-uv export --locked --format requirements.txt --no-emit-project --all-groups --output-file /tmp/arthaventure-options-flow-scanner-requirements.txt
-uv run --locked pip-audit --disable-pip --require-hashes -r /tmp/arthaventure-options-flow-scanner-requirements.txt --progress-spinner off
+uv export --locked --format requirements.txt --no-emit-project --all-groups --output-file /tmp/options-flow-scanner-requirements.txt
+uv run --locked pip-audit --disable-pip --require-hashes -r /tmp/options-flow-scanner-requirements.txt --progress-spinner off
 ```
 
 Use an isolated `UV_PROJECT_ENVIRONMENT` for the Python 3.13 matrix. CI definitions pin official checkout/setup-uv action commits, use read-only repository permission and repeat offline functional tests plus separately network-dependent dependency audits. The CI file exists locally; no hosted CI run is claimed until the project has a remote and actual run evidence.

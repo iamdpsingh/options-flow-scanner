@@ -12,7 +12,7 @@ wheels = [
 ]
 
 [[package]]
-name = "arthaventure-options-flow-scanner"
+name = "options-flow-scanner"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
