@@ -1,0 +1,231 @@
+{
+  "status": "PASS",
+  "project_id": "MDP-03",
+  "checks": [
+    {
+      "check": "cli",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "options-flow-scanner",
+        "run",
+        "--file",
+        "examples/request.json",
+        "--policy",
+        "examples/policy.json",
+        "--principal",
+        "researcher"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "export",
+      "command": [
+        "uv",
+        "export",
+        "--locked",
+        "--format",
+        "requirements.txt",
+        "--all-groups",
+        "--no-emit-project",
+        "--output-file",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/MDP-03-requirements.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "audit",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "pip-audit",
+        "--disable-pip",
+        "--require-hashes",
+        "-r",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/MDP-03-requirements.txt",
+        "--progress-spinner",
+        "off"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "sync313",
+      "command": [
+        "uv",
+        "sync",
+        "--locked",
+        "--python",
+        "3.13"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "wheel-env",
+      "command": [
+        "uv",
+        "venv",
+        "--python",
+        "3.12",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/MDP-03-wheel"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "wheel-install",
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--python",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/MDP-03-wheel/bin/python",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/options-flow-scanner/dist/options_flow_scanner-0.1.0-py3-none-any.whl"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "wheel-independent",
+      "command": [
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/MDP-03-wheel/bin/python",
+        "-c",
+        "import importlib,json,sys; from pathlib import Path; p=Path(sys.argv[1]); m=importlib.import_module(sys.argv[2]+\".boundary\"); r=m.execute(json.loads((p/\"examples/request.json\").read_text()),json.loads((p/\"examples/policy.json\").read_text()),\"researcher\"); assert r[\"data\"]; print(r[\"project_id\"],r[\"output_sha256\"])",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/options-flow-scanner",
+        "options_flow_scanner"
+      ],
+      "cwd": "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206",
+      "exit_code": 0
+    },
+    {
+      "check": "format",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "format",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "tests312",
+      "command": [
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/options-flow-scanner/.venv/bin/python",
+        "-m",
+        "pytest",
+        "--cov=options_flow_scanner",
+        "--cov-report=term-missing",
+        "--cov-report=json:.local/fintech-coverage312.json",
+        "--cov-fail-under=90"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "version313",
+      "command": [
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/MDP-03-real313/bin/python",
+        "-c",
+        "import sys; assert sys.version_info[:2]==(3,13);print(sys.version)"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "tests313",
+      "command": [
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/MDP-03-real313/bin/python",
+        "-m",
+        "pytest",
+        "--cov=options_flow_scanner",
+        "--cov-report=term-missing",
+        "--cov-report=json:.local/fintech-coverage313.json",
+        "--cov-fail-under=90"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "lint",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "format-check",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "build",
+      "command": [
+        "uv",
+        "build",
+        "--no-build-isolation"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "explicit-isolated-build313",
+      "command": [
+        "uv",
+        "build",
+        "--python",
+        "3.13"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "source_files": {
+    "src/options_flow_scanner/__init__.py": "c7c6d7096a5b35d9739c2e88193ecf04deb0738cf302c1a6428997139534f1de",
+    "src/options_flow_scanner/__main__.py": "6da65ed907d18687243347385da8631199efc3450a9b5628b03ddfb3647978a7",
+    "src/options_flow_scanner/boundary.py": "c3e225792b69c6b982436e6f08b8683cceeb65e3857270ae36ed6d6a2e60fd6e",
+    "src/options_flow_scanner/engine.py": "708b07dfbb5c8f8baa1c586c4bd9725ffa67d10b36b6d180ac73c1e46392d0f1",
+    "src/options_flow_scanner/workspace.py": "9279dccdc98dfdb0545f4b8cc510002137e632d48fb16d4af39d522d9f451afe",
+    "tests/conftest.py": "51343b85578d8f51a88f920463f217d9d82d712767f43bbf02d7e7047c8cd17e",
+    "tests/test_boundary.py": "e2ebe244adfd554914c1b963d54f9e12cff14fd6b611cbc8862ca0a8a8713f75",
+    "tests/test_engine.py": "5c7480463b25ede3e37c72015ccada2507b1ffce7d89c4278a09a6bc63344f83",
+    "tests/test_workspace.py": "9e01cce7acf4fe847ee35151fbd813c15ab4ee6ab539f4ef786fecbb9a5923f0",
+    "schemas/options-v1.json": "1757c16a8cea87b9b3020b7db70d81b505b59925eb68ced258be807a8da72751",
+    "schemas/payload-v1.json": "91ae11f61767ed4dccd5e4a4720e422e142faf427dd224b74712c564057e05c1",
+    "schemas/policy-v1.json": "d7d649742f2817cdb6c7baf23fed8885dc9e102ad12fdfe90a3500237cca9f7c",
+    "schemas/request-v1.json": "f59cb9f8489ac257c898c73e90c3895fc674a51b79bd0dae02e650aeffbc6f65",
+    "schemas/result-v1.json": "97a57e593fca4a42ac0fa747a30111cc9a0b29e09554465e38ef97d72d5e6349",
+    "examples/MANIFEST.json": "fc9e6a32f521eb0dc8273892029fd262d9c83b036ef3be26f31a41f76c4164b8",
+    "examples/policy.json": "45ec9c74dc4ebf874741f8894564c35fd99bf3d8d41d78ebf3652609fe996f0c",
+    "examples/request.json": "a79c4c13e2ea6a7384b50ad76b953061747d98a2206445b05f9382117768d594",
+    "examples/workspace-policy.json": "f36bf735a288faeb5fbe12941373add084e5bf6ea9d471de50ced04cce81e7f0",
+    ".github/workflows/checks.yml": "b1edc04a9b5f02be9d0bf5281e9c97aaa0df1742850a30a003485c3abf673829",
+    "pyproject.toml": "b63b14b07f73949f658d78ccde14e0652927af9a5b3c669a84b594f1d106b2c8",
+    "uv.lock": "062575a4f51af410625185b8bb3e016cf330ade246e1787fa2caa6dfb21d6511",
+    "schemas/workspace-policy-v1.json": "af638dd7f0a1bc92c75df65ee4d727b992130e282436fadab93d78b79a97e9fa"
+  },
+  "source_tree_sha256": "577aac7f738e50b4169db5c68ba1b8a21a22894818aaf8226cd0c9b0bd1f9ca9",
+  "coverage_py312": 93.4010152284264,
+  "coverage_py313": 93.4010152284264,
+  "matrix_note": "Initial uv-run invocation followed .python-version and reused Python3.12; retained previous-tests313.log is NOT Python3.13 evidence. Final explicit interpreter invocation and asserted version verify actual Python3.13.",
+  "base_commit": "b053b92999e107ced39530f8e63ff256227539d3",
+  "tests_py312": 64,
+  "tests_py313": 64
+}

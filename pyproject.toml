@@ -19,6 +19,7 @@ LinkedIn = "https://in.linkedin.com/in/dhruvpratapsingh30"
 Portfolio = "https://iamdpsingh.vercel.app/"
 
 [project.scripts]
+options-flow-scanner-workspace = "options_flow_scanner.workspace:main"
 options-flow-scanner = "options_flow_scanner.boundary:main"
 
 [dependency-groups]
