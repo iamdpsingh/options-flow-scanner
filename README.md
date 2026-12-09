@@ -60,3 +60,7 @@ The repository, installable distribution, CLI and Python module use neutral name
 ## Durable private runs
 
 Formal platform component **86**; alias MDP-03. [Workspace guide](docs/WORKSPACE.md) covers private run history, actor-bound idempotency, integrity verification, retention/purge and signed backup/restore. [Current acceptance and remaining work](docs/FINTECH_ACCEPTANCE.md) distinguishes passing local checks from full-product qualification.
+
+## Optional public inverse option data
+
+[Screen Deribit inverse option activity](docs/DERIBIT.md) using the local keyless CLI.

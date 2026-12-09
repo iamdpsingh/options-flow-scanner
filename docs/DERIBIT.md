@@ -1,0 +1,11 @@
+# Public Deribit inverse option activity
+
+Run `uv run --locked python -m options_flow_scanner.deribit --currency BTC --top 5 --personal-research` from this repository. ETH is also accepted. The command performs one request to the [public book-summary endpoint](https://docs.deribit.com/api-reference/market-data/public-get_book_summary_by_currency). Review the [applicable Deribit data terms](https://support.deribit.com/hc/en-us/articles/25944471089437-Terms-of-Service-DRB-Panama-Inc) before use. Keep results local to your own research and avoid polling. There is no API key or account configuration in this workflow.
+
+The report ranks inverse options by reported base-coin volume divided by delayed base-coin open interest. Both amounts use Decimal. Preserve the UTC receipt time, individual summary creation times and raw-response SHA-256 if you use the result later. The command prints only the summarized result. The SDK can screen matching raw response bytes with the original observed receipt time through `deribit.screen`.
+
+Deribit reports open interest eight hours late. The reported volume includes deferred block RFQ volume, so the numerator mixes reporting windows. The ratio is a venue activity screen and cannot identify trade direction or aggressor. One response includes multiple expiries with separate summary times. It does not establish a synchronized chain, a quote-update timestamp or a calibrated volatility skew.
+
+Rows older than 15 minutes at receipt, rows without positive open interest and series outside the inverse naming profile are counted separately. Schema or unit mismatch fails closed. The HTTP call accepts only the two named currencies, uses an eight-second socket timeout and reads at most four million bytes. On rate-limit, entitlement, schema or connection failure the command reports unavailable rather than reusing stale data. The existing normalized equity-chain workflow remains separate.
+
+Local tests use synthetic fractional amounts and include zero and missing interest, expired summary times, incompatible units, multiple rows, HTTP 429 and malformed input. A live BTC options request was checked once and no provider data was added to Git. Live ETH qualification and free consolidated equity-chain volume and open interest coverage remain open.
